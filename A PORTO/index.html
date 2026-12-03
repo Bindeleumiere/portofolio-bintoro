@@ -188,6 +188,10 @@ h1{font-size:clamp(2rem,4.7vw,3.7rem);font-weight:700}
   position:relative;z-index:1;
   width:100%;height:auto;max-height:600px;object-fit:contain;
   filter:drop-shadow(0 18px 28px rgba(0,0,0,.4));
+  .photo img{
+  -webkit-mask-image:linear-gradient(#000 80%,transparent);
+  mask-image:linear-gradient(#000 80%,transparent);
+}
 }
 [data-theme="light"] .photo img{
   filter:drop-shadow(0 18px 28px rgba(30,45,100,.25));
@@ -386,7 +390,8 @@ form .btn{width:100%}
   #burger{display:grid}
   .kbd-btn{display:none}
   .hero-grid,.about,.skills,.contact{grid-template-columns:minmax(0,1fr)}
-  .photo{max-width:340px}
+  .photo{max-width:290px;margin-inline:auto}
+  .photo img{max-height:400px;margin-inline:auto}
   .tabs{flex-direction:row;flex-wrap:wrap}
   .process{grid-template-columns:1fr 1fr;row-gap:48px}
   .process li{border-top:1px solid var(--line)}
