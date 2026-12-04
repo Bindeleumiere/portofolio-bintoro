@@ -1794,5 +1794,17 @@ input.addEventListener("keydown", e => {
 })();
 </script>
 <script src="detail-proyek.js"></script>
+<style>
+/* Perbaikan tampilan HP */
+@media (hover:none),(pointer:coarse){ .kr-spark{display:none} }
+@media (max-width:960px){
+  #proses .pr-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  #proses .pr-tab{min-width:0;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;padding:14px}
+  #proses .pr-tab .no{grid-row:auto}
+  #proses .pr-tab strong{font-size:.95rem}
+  #proses .pr-tab small{display:none}
+}
+@media (max-width:360px){ #proses .pr-tab{padding:12px 10px} #proses .pr-tab strong{font-size:.82rem} }
+</style>
 </body>
 </html>
