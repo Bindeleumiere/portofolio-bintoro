@@ -1076,6 +1076,16 @@ form .btn{width:100%}
     .ct-go{position:absolute;top:26px;right:28px;font-size:1.4rem;transition:transform .3s}
     .ct-card:hover .ct-go{transform:translate(4px,-4px)}
     @media (max-width:640px){.ct-grid{grid-template-columns:minmax(0,1fr)}.ct-card{padding:22px}}
+    /* Kartu kontak versi ringkas */
+    .ct-grid{max-width:720px;gap:12px;margin-top:36px}
+    .ct .ct-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:14px;align-content:center;align-items:center;min-height:0;padding:14px 18px;border-radius:16px}
+    .ct .ct-card:hover,.ct .ct-card:focus-visible{transform:translateY(-3px)}
+    .ct .ct-icon{grid-column:1;grid-row:1/3;width:44px;height:44px;border-radius:12px;margin:0}
+    .ct .ct-icon svg{width:21px;height:21px}
+    .ct .ct-label{grid-column:2;grid-row:1;font-size:.78rem;line-height:1.4}
+    .ct .ct-card strong{grid-column:2;grid-row:2;font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}
+    .ct .ct-go{position:static;grid-column:3;grid-row:1/3;font-size:1rem;opacity:.6}
+    @media (max-width:420px){.ct .ct-card{padding:12px 14px;column-gap:12px}.ct .ct-card strong{font-size:.84rem}}
   </style>
 
   <div class="wrap">
@@ -1605,5 +1615,184 @@ input.addEventListener("keydown", e => {
   }
 });
 </script>
+<script>
+/* Efek tambahan portofolio Bintoro */
+(function () {
+  "use strict";
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const all = s => [...document.querySelectorAll(s)];
+  const one = s => document.querySelector(s);
+
+  /* ===== 1. PERBAIKAN BUG ===== */
+  const code = one("#code-text");
+  if (code) code.innerHTML = [
+    '<span class="k">const</span> developer = {',
+    '  <span class="p">nama</span>: <span class="s">"Bintoro"</span>,',
+    '  <span class="p">peran</span>: <span class="s">"Junior Full-Stack Developer"</span>,',
+    '  <span class="p">minat</span>: [<span class="s">"Web Development"</span>, <span class="s">"Software Engineering"</span>],',
+    '  <span class="p">sedangDipelajari</span>: <span class="s">"Laravel, JavaScript, dan MySQL"</span>',
+    '};'
+  ].join("\n");
+
+  const kbd = one("#open-palette");
+  if (kbd) kbd.textContent = "Menu";
+  const lead = one(".ct-lead");
+  if (lead && !lead.textContent.trim()) lead.textContent = "Punya ide, proyek, atau kesempatan magang? Yuk ngobrol.";
+  const status = one(".ct-status");
+  if (status && !status.textContent.trim()) status.append("Terbuka untuk berdiskusi dan kolaborasi");
+  all(".screen > :not(img)").forEach(el => el.remove());
+  const first = one(".screen img");
+  if (first) first.alt = "Tampilan Website Ulang Tahun";
+  if (typeof CONFIG !== "undefined") CONFIG.roles[2] = "Software Engineering";
+
+  /* ===== 2. GAYA ===== */
+  const style = document.createElement("style");
+  style.textContent = `
+  .photo img{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);transition:transform .25s}
+
+  #kr-load{position:fixed;inset:0;z-index:999;background:#08080a;color:#f2ede1;display:grid;place-content:center;text-align:center;transition:transform .8s cubic-bezier(.8,0,.2,1)}
+  #kr-load b{font:400 clamp(5rem,20vw,14rem)/1 'Bebas Neue',sans-serif}
+  #kr-load i{display:block;height:3px;background:linear-gradient(90deg,#8fa4ff,#e8c98c);transform-origin:left;transform:scaleX(0)}
+  #kr-load.out{transform:translateY(-101%)}
+
+  .kr-aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .kr-aurora span{position:absolute;width:48vmax;height:48vmax;border-radius:50%;opacity:.22;animation:kr-drift 16s ease-in-out infinite alternate}
+  .kr-aurora span:nth-child(1){background:radial-gradient(circle,#6d7dff,transparent 65%);top:-20%;left:-10%}
+  .kr-aurora span:nth-child(2){background:radial-gradient(circle,#e8c98c,transparent 65%);bottom:-30%;right:-10%;animation-delay:-6s}
+  .kr-aurora span:nth-child(3){background:radial-gradient(circle,#7fd8c4,transparent 65%);top:30%;left:40%;animation-delay:-11s}
+  @keyframes kr-drift{to{transform:translate(12vw,8vh) scale(1.25)}}
+
+  .hero h1{font-size:clamp(3.5rem,10vw,7.5rem);background:linear-gradient(100deg,var(--ink) 30%,var(--accent),var(--gold),var(--ink) 75%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kr-shine 6s linear infinite}
+  @keyframes kr-shine{to{background-position:-250% 0}}
+
+  .giant,.jr h2.jr-giant,.ct h2.ct-giant{background:linear-gradient(90deg,#f2ede1,#8fa4ff,#e8c98c) no-repeat;background-size:var(--fill,0%) 100%;-webkit-background-clip:text;background-clip:text}
+
+  #kr-glow,#kr-ring{position:fixed;top:0;left:0;pointer-events:none;border-radius:50%}
+  #kr-glow{width:500px;height:500px;margin:-250px;z-index:90;background:radial-gradient(circle,rgba(143,164,255,.11),transparent 65%)}
+  #kr-ring{width:34px;height:34px;margin:-17px;z-index:998;border:1.5px solid #fff;mix-blend-mode:difference;transition:width .2s,height .2s,margin .2s}
+  #kr-ring.big{width:60px;height:60px;margin:-30px}
+
+  .kr-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:997}
+  `;
+  document.head.appendChild(style);
+
+  /* Judul raksasa terisi warna saat digulir */
+  const giants = all(".giant,.jr-giant,.ct-giant");
+  function fill() {
+    giants.forEach(g => {
+      const p = (innerHeight - g.getBoundingClientRect().top) / (innerHeight * 0.7);
+      g.style.setProperty("--fill", Math.max(0, Math.min(1, p)) * 100 + "%");
+    });
+  }
+  addEventListener("scroll", fill, { passive: true });
+  fill();
+
+  if (calm) return;
+
+  /* ===== 3. LAYAR PEMBUKA ===== */
+  const load = document.createElement("div");
+  load.id = "kr-load";
+  load.setAttribute("aria-hidden", "true");
+  load.innerHTML = "<b>0</b><i></i>";
+  document.body.appendChild(load);
+  const num = load.firstChild, bar = load.lastChild, start = performance.now();
+  (function count(now) {
+    const p = Math.max(0, Math.min(1, (now - start) / 1200));
+    num.textContent = Math.round(p * 100);
+    bar.style.transform = `scaleX(${p})`;
+    if (p < 1) requestAnimationFrame(count);
+  })(start);
+  setTimeout(() => load.classList.add("out"), 1350);
+  setTimeout(() => load.remove(), 2300);
+
+  /* ===== 4. AURORA DI HERO ===== */
+  const hero = one(".hero");
+  if (hero) {
+    const aurora = document.createElement("div");
+    aurora.className = "kr-aurora";
+    aurora.innerHTML = "<span></span><span></span><span></span>";
+    hero.prepend(aurora);
+  }
+
+  /* ===== 5. TEKS ACAK PADA JUDUL ===== */
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&";
+  const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    seen.unobserve(target);
+    const text = target.textContent;
+    target.setAttribute("aria-label", text);
+    let step = 0;
+    const timer = setInterval(() => {
+      step += text.length / 30;
+      target.textContent = [...text].map((c, i) =>
+        i < step || c === " " ? c : chars[Math.random() * chars.length | 0]).join("");
+      if (step >= text.length) clearInterval(timer);
+    }, 30);
+  }), { threshold: 0.6 });
+  all("main h2").forEach(h => seen.observe(h));
+
+  /* ===== 6. PERCIKAN SAAT KLIK ===== */
+  addEventListener("pointerdown", e => {
+    for (let i = 0; i < 12; i++) {
+      const s = document.createElement("span");
+      s.className = "kr-spark";
+      s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:${["#8fa4ff", "#e8c98c", "#7fd8c4"][i % 3]}`;
+      document.body.appendChild(s);
+      const a = i / 12 * Math.PI * 2, d = 40 + Math.random() * 40;
+      s.animate(
+        [{ transform: "translate(0,0) scale(1)", opacity: 1 },
+         { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(0)`, opacity: 0 }],
+        { duration: 600, easing: "ease-out" }
+      ).onfinish = () => s.remove();
+    }
+  });
+
+  if (!mouse) return;
+
+  /* ===== 7. KURSOR BERCAHAYA ===== */
+  const glow = document.createElement("div"), ring = document.createElement("div");
+  glow.id = "kr-glow";
+  ring.id = "kr-ring";
+  document.body.append(glow, ring);
+  let x = -999, y = -999, rx = x, ry = y;
+  addEventListener("pointermove", e => {
+    x = e.clientX;
+    y = e.clientY;
+    glow.style.transform = `translate(${x}px,${y}px)`;
+    ring.classList.toggle("big", !!e.target.closest("a,button,.slide"));
+  });
+  (function follow() {
+    rx += (x - rx) * 0.18;
+    ry += (y - ry) * 0.18;
+    ring.style.transform = `translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(follow);
+  })();
+
+  /* ===== 8. TOMBOL MAGNET ===== */
+  all(".btn,.arrow,.brand").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.25;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.25;
+      // panah sudah memakai translate -50% untuk posisi tengah
+      el.style.translate = el.classList.contains("arrow") ? `${dx}px calc(-50% + ${dy}px)` : `${dx}px ${dy}px`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.translate = ""; });
+  });
+
+  /* ===== 9. KARTU MIRING 3D ===== */
+  all(".ct-card,.pr-panels,.code,.photo img").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${-py * 8}deg) rotateY(${px * 8}deg)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+})();
+</script>
+<script src="detail-proyek.js"></script>
 </body>
 </html>
